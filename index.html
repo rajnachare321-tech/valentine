@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Poppins, sans-serif;
+}
+
+body{
+    height:100vh;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+/* ❤️ BACKGROUND EFFECTS */
+.effects{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+}
+
+.effect{
+    position:absolute;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp{
+    from{
+        transform: translateY(100vh) rotate(0deg);
+        opacity:1;
+    }
+    to{
+        transform: translateY(-10vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* MAIN CARD */
+.card{
+    background:#fff;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 15px 30px rgba(0,0,0,0.25);
+    z-index:2;
+}
+
+.card h2{
+    margin:15px 0;
+}
+
+button{
+    padding:10px 25px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+#yes{
+    background:#ff4d6d;
+    color:#fff;
+}
+
+#no{
+    background:#ddd;
+    position:absolute;
+}
+
+/* YES SCREEN */
+.yes-screen{
+    display:none;
+    position:absolute;
+    background:#fff;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 15px 30px rgba(0,0,0,0.25);
+    z-index:2;
+    animation: fadeIn 1s ease;
+}
+
+.yes-screen img{
+    width:200px;
+    margin-top:15px;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:scale(0.9);}
+    to{opacity:1; transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ❤️ EFFECTS -->
+<div class="effects"></div>
+
+<!-- CARD -->
+<div class="card" id="card">
+    <div style="font-size:40px">🐱❤️</div>
+    <h2>Hey, will you be my Valentine?</h2>
+    <button id="yes">Yes 💖</button>
+    <button id="no">No 😳</button>
+</div>
+
+<!-- YES SCREEN -->
+<div class="yes-screen" id="yesScreen">
+    <h1>Means something🤭😚✨</h1>
+    <p>Not everything needs a label, some connections are just beautiful🌸❤️</p>
+    <img src="https://media.giphy.com/media/l0MYB8Ory7Hqefo9a/giphy.gif">
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const card = document.getElementById("card");
+const yesScreen = document.getElementById("yesScreen");
+const effects = document.querySelector(".effects");
+const music = document.getElementById("bgMusic");
+
+/* ❌ NO BUTTON MOVE + TEXT CHANGE */
+const texts = [
+    "No 😳",
+    "Are you sure? 😏",
+    "Think again 😝",
+    "Last chance 😡",
+    "Okay YES? 😘"
+];
+
+let index = 0;
+
+noBtn.addEventListener("mouseover", () => {
+    index = (index + 1) % texts.length;
+    noBtn.innerText = texts[index];
+
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+/* ✅ YES CLICK */
+yesBtn.addEventListener("click", () => {
+    card.style.display = "none";
+    yesScreen.style.display = "block";
+    music.play();
+});
+
+/* ❤️ HEARTS + 🎉 CONFETTI MIX */
+setInterval(() => {
+    const item = document.createElement("div");
+    item.classList.add("effect");
+
+    const emojis = ["❤️","💖","💘","🎉","✨","💕"];
+    item.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.fontSize = Math.random() * 25 + 15 + "px";
+    item.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+    effects.appendChild(item);
+    setTimeout(() => item.remove(), 6000);
+}, 250);
+</script>
+
+</body>
+</html>
+
